@@ -1,6 +1,6 @@
 requests==2.31.0
 beautifulsoup4==4.12.2
-feedparser==6.0.10
+feedparser==6.0.14
 yfinance==0.2.33
 python-dotenv==1.0.0
 flask==3.0.0
