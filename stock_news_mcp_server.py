@@ -15,6 +15,23 @@ app.logger.setLevel(logging.WARNING)
 # Initialize tracker
 tracker = StockNewsTracker()
 
+@app.route('/', methods=['GET'])
+def home():
+    """Home endpoint - redirect to API info"""
+    return jsonify({
+        "message": "🚀 Stock News Tracker MCP Server",
+        "status": "🟢 Running",
+        "endpoints": {
+            "health": "/health",
+            "tools": "/api/tools",
+            "symbols": "/api/symbols",
+            "fetch_all_news": "/api/fetch_all_news",
+            "fetch_bbc_news": "/api/fetch_bbc_news",
+            "fetch_cnbc_news": "/api/fetch_cnbc_news",
+            "fetch_stock_news": "/api/fetch_stock_news/<symbol>"
+        }
+    }), 200
+
 @app.route('/health', methods=['GET'])
 def health():
     """Health check endpoint"""

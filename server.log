@@ -1,0 +1,20 @@
+🚀 Starting Stock News Tracker MCP Server
+📡 Listening on http://0.0.0.0:8080
+🔧 Available endpoints:
+   GET /health - Health check
+   GET /api/tools - List available tools
+   GET /api/fetch_all_news - Fetch all news
+   GET /api/fetch_bbc_news - Fetch BBC news
+   GET /api/fetch_cnbc_news - Fetch CNBC news
+   GET /api/fetch_stock_news/<symbol> - Fetch news for stock
+   GET /api/symbols - Get tracked symbols
+------------------------------------------------------------
+ * Serving Flask app 'stock_news_mcp_server'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://10.0.12.238:8080
+Press CTRL+C to quit
+127.0.0.1 - - [29/Nov/2026 09:48:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 09:48:07] "GET / HTTP/1.1" 200 -
