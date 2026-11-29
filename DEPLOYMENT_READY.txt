@@ -66,7 +66,7 @@ Data Coverage:
    Connect your GitHub account
 
 4️⃣ Configure Service
-   Name: stock-news-tracker-mcp
+   Name: stock-news-tracker-mcp1
    Environment: Python 3
    Build: pip install -r requirements.txt
    Start: gunicorn -w 4 -b 0.0.0.0:$PORT stock_news_mcp_server:app
@@ -77,14 +77,14 @@ Data Coverage:
    Wait 2-3 minutes for deployment to complete
 
 6️⃣ Test
-   Visit: https://stock-news-tracker-mcp.onrender.com/health
+   Visit: https://stock-news-tracker-mcp1.onrender.com/health
    Should return: {"status": "🟢 MCP Server is running"}
 
 📡 API ENDPOINTS
 ═══════════════════════════════════════════════════════════════════════════
 
 After deployment, your APIs will be available at:
-https://stock-news-tracker-mcp.onrender.com/
+https://stock-news-tracker-mcp1.onrender.com/
 
 Endpoints:
 

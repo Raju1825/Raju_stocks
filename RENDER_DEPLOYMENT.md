@@ -25,7 +25,7 @@
    - Connect your GitHub account if needed
 
 4. **Configure Deployment**
-   - **Name**: `stock-news-tracker-mcp`
+   - **Name**: `stock-news-tracker-mcp1`
    - **Environment**: Python
    - **Build Command**: `pip install -r requirements.txt`
    - **Start Command**: `gunicorn -w 4 -b 0.0.0.0:$PORT stock_news_mcp_server:app`
@@ -39,32 +39,32 @@
 
 Your server will be available at:
 ```
-https://stock-news-tracker-mcp.onrender.com
+https://stock-news-tracker-mcp1.onrender.com
 ```
 
 ### 🔗 API Endpoints (Render):
 
 ```bash
 # Health Check
-curl https://stock-news-tracker-mcp.onrender.com/health
+curl https://stock-news-tracker-mcp1.onrender.com/health
 
 # List Tools
-curl https://stock-news-tracker-mcp.onrender.com/api/tools
+curl https://stock-news-tracker-mcp1.onrender.com/api/tools
 
 # Fetch All News
-curl https://stock-news-tracker-mcp.onrender.com/api/fetch_all_news
+curl https://stock-news-tracker-mcp1.onrender.com/api/fetch_all_news
 
 # Fetch BBC News
-curl https://stock-news-tracker-mcp.onrender.com/api/fetch_bbc_news
+curl https://stock-news-tracker-mcp1.onrender.com/api/fetch_bbc_news
 
 # Fetch CNBC News
-curl https://stock-news-tracker-mcp.onrender.com/api/fetch_cnbc_news
+curl https://stock-news-tracker-mcp1.onrender.com/api/fetch_cnbc_news
 
 # Fetch Stock News
-curl https://stock-news-tracker-mcp.onrender.com/api/fetch_stock_news/AAPL
+curl https://stock-news-tracker-mcp1.onrender.com/api/fetch_stock_news/AAPL
 
 # Get Symbols
-curl https://stock-news-tracker-mcp.onrender.com/api/symbols
+curl https://stock-news-tracker-mcp1.onrender.com/api/symbols
 ```
 
 ### 📊 Monitoring:

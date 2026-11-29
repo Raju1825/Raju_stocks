@@ -62,7 +62,7 @@ curl http://localhost:5000/api/symbols
 
 See [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) for step-by-step deployment guide.
 
-**Live URL**: `https://stock-news-tracker-mcp.onrender.com` (after deployment)
+**Live URL**: `https://stock-news-tracker-mcp1.onrender.com` (after deployment)
 
 ## 📂 Project Structure
 
