@@ -107,8 +107,12 @@ def get_symbols():
     }), 200
 
 if __name__ == '__main__':
+    import os
+    
+    port = int(os.environ.get('PORT', 5000))
+    
     print("🚀 Starting Stock News Tracker MCP Server")
-    print("📡 Listening on http://0.0.0.0:5000")
+    print(f"📡 Listening on http://0.0.0.0:{port}")
     print("🔧 Available endpoints:")
     print("   GET /health - Health check")
     print("   GET /api/tools - List available tools")
@@ -118,4 +122,4 @@ if __name__ == '__main__':
     print("   GET /api/fetch_stock_news/<symbol> - Fetch news for stock")
     print("   GET /api/symbols - Get tracked symbols")
     print("-" * 60)
-    app.run(host='0.0.0.0', port=5000, debug=False, use_reloader=False)
+    app.run(host='0.0.0.0', port=port, debug=False, use_reloader=False)
