@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run stock news server",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"stock_news_mcp_server.py"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

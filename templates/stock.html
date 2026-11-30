@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ symbol }} | Stock News Tracker</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; }
+    th, td { padding: .5rem; border: 1px solid #bbb; }
+    td { text-align: right; }
+    figure { margin: 1rem 0; max-width: 52rem; }
+    svg { display: block; width: 100%; }
+    .legend { font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Uppu Raju</h1>
+  <a href="{{ url_for('home') }}">Back to watchlist</a>
+  <section style="overflow-x: auto">
+    <h2>{{ symbol }} monthly closing prices</h2>
+    <table>
+      <caption>Last trading session of each completed month (INR)</caption>
+      <thead><tr>{% for month in months %}<th scope="col">{{ month.strftime('%b %Y') }}</th>{% endfor %}</tr></thead>
+      <tbody><tr>{% for month in months %}<td>{{ '{:,.2f}'.format(closes[month]) if month in closes else 'Unavailable' }}</td>{% endfor %}</tr></tbody>
+    </table>
+  </section>
+  <table>
+    <caption>{{ symbol }} (NSE, INR)</caption>
+    <thead><tr><th>Stock</th><th>Last traded price</th><th>52-week low</th><th>52-week high</th></tr></thead>
+    <tbody><tr>
+      <th scope="row">{{ symbol }}</th>
+      {% if quote %}
+        {% for price in (quote.last_price, quote.low_52w, quote.high_52w) %}<td>&#8377;{{ '{:,.2f}'.format(price) }}</td>{% endfor %}
+      {% else %}
+        <td colspan="3">Quote unavailable from NSE.</td>
+      {% endif %}
+    </tr></tbody>
+  </table>
+  <p>{% if quote %}NSE quote as of {{ quote.as_of }} IST. {% endif %}
+    <a href="https://www.nseindia.com/get-quotes/equity?symbol={{ symbol|urlencode }}">View {{ symbol }} on NSE</a>.
+    Refresh this page for the latest quote.
+  </p>
+  {% if symbol == 'BHEL' %}
+  <section id="history" data-url="{{ url_for('bhel_history') }}">
+    <h2>Trading history</h2>
+    <p>Daily NSE equity sessions over the past 180 calendar days.</p>
+    <p id="history-status" role="status">Loading NSE history…</p>
+    <noscript>Enable JavaScript for charts, or <a href="{{ url_for('bhel_history') }}">open the historical data</a>.</noscript>
+    <div id="charts" hidden>
+      <figure><figcaption>Closing price and simple moving averages (INR)</figcaption>
+        <p class="legend">Blue: close · Orange: 20 sessions · Purple: 50 sessions</p>
+        <svg id="price-chart" viewBox="0 0 760 220" role="img" aria-label="Closing price and moving averages in rupees"></svg>
+      </figure>
+      <figure><figcaption>Daily trading volume (shares)</figcaption>
+        <svg id="volume-chart" viewBox="0 0 760 220" role="img" aria-label="Daily number of shares traded"></svg>
+      </figure>
+      <a href="{{ url_for('bhel_history') }}">View exact daily values (JSON)</a>
+    </div>
+  </section>
+  <section>
+    <h2>Company profile</h2>
+    <p><strong>Bharat Heavy Electricals Limited (NSE: BHEL)</strong> is an Indian engineering
+      and manufacturing company founded in 1964. Its businesses include power generation
+      equipment, transmission and rail transportation. <a href="https://www.bhel.com/">Company website</a>.</p>
+  </section>
+  <section>
+    <h2>Financial statements</h2>
+    <table>
+      <caption>Selected annual results as reported by BHEL (INR crore)</caption>
+      <thead><tr><th>Fiscal year ended 31 March</th><th>Revenue from operations</th><th>Profit before tax</th><th>Profit after tax</th></tr></thead>
+      <tbody>
+        <tr><th>2026</th><td>33,782</td><td>2,116</td><td>1,578</td></tr>
+        <tr><th>2025</th><td>28,339</td><td>725</td><td>513</td></tr>
+      </tbody>
+    </table>
+    <p>Source: <a href="https://www.bhel.com/sites/default/files/Supplementary%20Information%20BHEL%20Q4FY26.pdf">BHEL FY26 results presentation</a>.
+      For the full income statement, balance sheet and cash flow statement, see the
+      <a href="https://www.bhel.com/annual-report-2025-26">FY 2025–26 annual report</a>
+      or <a href="https://www.bhel.com/annual-reports">browse all reports</a>.</p>
+  </section>
+  <script defer src="{{ url_for('static', filename='bhel-charts.js') }}"></script>
+  {% endif %}
+</body>
+</html>

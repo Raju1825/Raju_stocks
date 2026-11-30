@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock News Tracker</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; }
+    th, td { padding: .5rem; border: 1px solid #bbb; }
+    small { display: block; }
+    .watchlist { overflow-x: auto; }
+    .above-buy { color: #176b32; }
+    .at-or-below-buy { color: #ab2020; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Uppu Raju</h1>
+  <div class="watchlist"><table>
+    <caption>Prices in INR. Targets are selected, dated third-party views, not live forecasts.
+      “No published target” means none is recorded here. Select a stock for monthly closes.</caption>
+    <thead><tr><th>Stock</th><th>Buy price (INR)</th><th>Fair price estimate (INR)</th><th>Last Price</th>
+      <th>52-week high</th><th>52-week low</th><th scope="col">News</th>
+      {% for category in target_columns %}<th scope="col">{{ category }} target</th>{% endfor %}
+    </tr></thead>
+    <tbody>
+      {% for symbol, quote in quotes|dictsort %}
+      <tr>
+        <th scope="row">{{ loop.index }}. <a href="{{ url_for('stock_dashboard', symbol=symbol) }}">{{ symbol }}</a></th>
+        <td>{{ buy_prices[symbol] }}</td>
+        {% set model = valuations.get(symbol) %}
+        <td>{% if model.scenarios %}&#8377;{{ '{:,.2f}'.format(model.scenarios.base.fair_price) }}{% else %}Unavailable: {{ model.reason }}{% endif %}</td>
+        <td>{% if quote %}
+          <strong class="{{ 'above-buy' if quote.last_price > buy_prices[symbol] else 'at-or-below-buy' }}" title="Buy price: INR {{ '{:,.2f}'.format(buy_prices[symbol]) }}">{{ '{:,.2f}'.format(quote.last_price) }}</strong>
+        {% else %}Unavailable from NSE{% endif %}</td>
+        <td>{{ '{:,.2f}'.format(quote.high_52w) if quote else 'Unavailable' }}</td>
+        <td>{{ '{:,.2f}'.format(quote.low_52w) if quote else 'Unavailable' }}</td>
+        {% set article = news[symbol] %}
+        <td>{% if article %}<a href="{{ article.link }}" title="{{ article.title }} ({{ article.source }})">{{ article.label }}</a>{% endif %}</td>
+        {% for category in target_columns %}
+          {% set target = targets.get(symbol, {}).get(category) %}
+          <td>{% if target %}
+            &#8377;{{ '{:,.2f}'.format(target.price) }}
+            <small><a href="{{ target.url }}">{{ target.source }}</a> · <time datetime="{{ target.date }}">{{ target.date }}</time></small>
+          {% else %}No published target{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</body>
+</html>

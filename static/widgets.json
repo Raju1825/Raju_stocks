@@ -1,0 +1,33 @@
+{
+  "bhel_nse_history": {
+    "name": "BHEL Trading History",
+    "description": "Daily close in INR, shares traded and 20/50-session simple moving averages.",
+    "category": "Equity",
+    "type": "table",
+    "endpoint": "api/bhel/history",
+    "source": "NSE India",
+    "gridData": { "w": 16, "h": 6 },
+    "params": []
+  },
+  "bhel_nse_quote": {
+    "name": "BHEL NSE Quote",
+    "description": "Bharat Heavy Electricals Limited: NSE last traded price and 52-week range in INR.",
+    "category": "Equity",
+    "type": "table",
+    "endpoint": "api/bhel/quote",
+    "source": "NSE India",
+    "gridData": { "w": 16, "h": 4 },
+    "params": [],
+    "data": {
+      "table": {
+        "columnsDefs": [
+          { "field": "symbol", "headerName": "Symbol" },
+          { "field": "last_price", "headerName": "Last price (INR)", "cellDataType": "number" },
+          { "field": "low_52w", "headerName": "52-week low (INR)", "cellDataType": "number" },
+          { "field": "high_52w", "headerName": "52-week high (INR)", "cellDataType": "number" },
+          { "field": "as_of", "headerName": "NSE as of (IST)" }
+        ]
+      }
+    }
+  }
+}

@@ -18,3 +18,8 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 127.0.0.1 - - [29/Nov/2026 09:48:06] "GET / HTTP/1.1" 200 -
 127.0.0.1 - - [29/Nov/2026 09:48:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 09:48:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 09:49:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 09:49:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 09:50:47] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 09:51:12] "GET /api/fetch_all_news HTTP/1.1" 200 -
